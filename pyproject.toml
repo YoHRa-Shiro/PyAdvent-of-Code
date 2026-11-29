@@ -9,6 +9,9 @@ include = ["common*", "events*", "dataclass*", "utils*"]
 [tool.ruff]
 line-length = 140
 target-version = "py314"
+exclude = [
+    "sandbox.py",
+]
 
 [tool.ruff.lint]
 select = [
