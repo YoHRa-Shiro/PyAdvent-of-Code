@@ -13,3 +13,22 @@ class Colors:
     WHITE = "\033[37m"
 
     GRAY = "\033[90m"
+
+    BRIGHT_RED = "\033[91m"
+    BRIGHT_GREEN = "\033[92m"
+    BRIGHT_YELLOW = "\033[93m"
+    BRIGHT_BLUE = "\033[94m"
+    BRIGHT_MAGENTA = "\033[95m"
+    BRIGHT_CYAN = "\033[96m"
+    BRIGHT_WHITE = "\033[97m"
+
+    ORANGE = "\033[38;5;208m"
+    DARK_ORANGE = "\033[38;5;166m"
+    PINK = "\033[38;5; pinkm"
+    PURPLE = "\033[38;5;129m"
+    LIGHT_PURPLE = "\033[38;5;141m"
+    LIGHT_BLUE = "\033[38;5;117m"
+    TURQUOISE = "\033[38;5;80m"
+    LIME = "\033[38;5;118m"
+    GOLD = "\033[38;5;220m"
+    BROWN = "\033[38;5;130m"
