@@ -1,20 +1,20 @@
-import os
+import re
 import sys
 from abc import ABC, abstractmethod
 
 from common.puzzle_data import Example
 from utils.enum import Colors
 from utils.loader import load_data, load_lore
-from utils.ustr import snake_to_tile_case
+from utils.ustr import errors_report, single_example_error_message, success_report
 
 
 class Puzzle(ABC):
     def __init_subclass__(cls, *, part: str, **kwargs):
         super().__init_subclass__(**kwargs)
 
-        module_file = sys.modules[cls.__module__].__file__
+        cls.module_file = sys.modules[cls.__module__].__file__
         cls.part = part
-        cls.puzzle_data = load_data(module_file, part)
+        cls.puzzle_data = load_data(cls.module_file, part)
 
     @classmethod
     def input(cls) -> str:
@@ -29,8 +29,7 @@ class Puzzle(ABC):
     @classmethod
     def display_lore(cls) -> None:
         """Display the lore of the current puzzle"""
-        module_file = sys.modules[cls.__module__].__file__
-        print(f"{Colors.GRAY}${load_lore(module_file, cls.part)}{Colors.RESET}")
+        print(f"{Colors.GRAY}{load_lore(cls.module_file, cls.part)}{Colors.RESET}")
 
     @classmethod
     @abstractmethod
@@ -46,23 +45,29 @@ class Puzzle(ABC):
     @classmethod
     def verify(cls):
         """Test the solver algorithm with all given examples"""
+        errors_message: list[str] = []
+
         for example in cls.examples():
             computed_result = cls.solver(example.input)
 
             if example.result != computed_result:
-                raise AssertionError(
-                    f"Error in logic for example '{example.input}', expected '{example.result}' but result is '{computed_result}'"
-                )
+                errors_message.append(single_example_error_message(example.input, example.result, computed_result))
 
-        print(f"  {Colors.GREEN}↪ {len(cls.examples())} examples passed successfully.{Colors.RESET}")
+        if errors_message:
+            print(errors_report(len(errors_message), len(cls.examples())))
+            print("\n".join(errors_message))
+            exit()
+
+        print(success_report(len(cls.examples())))
 
     @classmethod
     def resolve(cls, show_lore=False) -> None:
         """Pretty print the full problem lore, tests and solution"""
-        file = os.path.basename(sys.modules[cls.__module__].__file__)
+        lore_header: str = load_lore(cls.module_file, "part1").split("\n")[0]
+        puzzle_title: str = re.sub(r"\s*---\s*", "", lore_header)
 
         print(f"{Colors.GRAY}--------{Colors.RESET}")
-        print(f"{Colors.CYAN}Puzzle name: {Colors.MAGENTA}{snake_to_tile_case(file)} - {cls.part}{Colors.RESET}")
+        print(f"{Colors.CYAN}{puzzle_title} - {Colors.MAGENTA}{cls.part}{Colors.RESET}")
         if show_lore:
             cls.display_lore()
             print()
