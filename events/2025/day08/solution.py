@@ -1,6 +1,6 @@
 from common.puzzle import Puzzle
 from dataclass.point3d import Point3D
-from utils.umaths import distance
+from utils.umaths import distance3
 
 
 class Puzzle1(Puzzle, part="part1"):
@@ -43,7 +43,7 @@ class Puzzle1(Puzzle, part="part1"):
         distances = []
         for i, p1 in enumerate(playgroud):
             for p2 in playgroud[i + 1 :]:
-                distances.append((distance(p1, p2), p1, p2))
+                distances.append((distance3(p1, p2), p1, p2))
         distances.sort(key=lambda item: item[0])
 
         nb_connections = 10 if len(playgroud) == 20 else 1000
@@ -97,7 +97,7 @@ class Puzzle2(Puzzle, part="part2"):
         distances = []
         for i, p1 in enumerate(playgroud):
             for p2 in playgroud[i + 1 :]:
-                distances.append((distance(p1, p2), p1, p2))
+                distances.append((distance3(p1, p2), p1, p2))
         distances.sort(key=lambda item: item[0])
 
         p1, p2 = cls.find_last_connection(distances, len(playgroud))
