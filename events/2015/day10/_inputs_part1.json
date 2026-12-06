@@ -1,0 +1,17 @@
+{
+    "input": "1321131112;40",
+    "examples": [
+        {
+            "input": "1;1",
+            "result": 2
+        },
+        {
+            "input": "21;1",
+            "result": 4
+        },
+        {
+            "input": "1;5",
+            "result": 6
+        }
+    ]
+}
