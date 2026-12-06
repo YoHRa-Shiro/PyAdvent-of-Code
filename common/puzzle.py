@@ -33,7 +33,7 @@ class Puzzle(ABC):
 
     @classmethod
     @abstractmethod
-    def solver(cls, puzzle_input: str) -> int:
+    def solver(cls, puzzle_input: str) -> int | str:
         """Algorithm that solve the puzle for a given `puzzle_input`"""
         raise NotImplementedError("Missing function 'solvers' definition")
 
