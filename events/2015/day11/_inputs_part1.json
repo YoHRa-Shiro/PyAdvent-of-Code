@@ -1,0 +1,13 @@
+{
+    "input": "hxbxwxba",
+    "examples": [
+        {
+            "input": "abcdefgh",
+            "result": "abcdffaa"
+        },
+        {
+            "input": "ghijklmn",
+            "result": "ghjaabcc"
+        }
+    ]
+}
