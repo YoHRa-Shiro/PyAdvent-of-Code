@@ -1,3 +1,9 @@
+# Advent of Code
+day00/
+sandbox.py
+_lore*.txt
+_inputs*.json
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
